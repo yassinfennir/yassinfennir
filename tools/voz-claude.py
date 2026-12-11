@@ -5,6 +5,8 @@ El modelo se carga al arrancar, asi que despues no hay esperas.
 """
 import io, os, sys, threading, time, wave
 import numpy as np, sounddevice as sd, keyboard, pyperclip
+if sys.stdout is None:
+    sys.stdout = sys.stderr = open(os.devnull, "w")
 try:
     import winsound
 except ImportError:  # fuera de Windows
