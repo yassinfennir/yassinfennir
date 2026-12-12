@@ -1,0 +1,272 @@
+<title>Business Finance repaso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Paquete de estudio de Business Finance en español: plan de dos días, hoja de fórmulas, resúmenes por tema con notas para copiar a mano, tarjetas de memoria y un test de 20 preguntas con corrección. Cubre valor del dinero en el tiempo, VAN, TIR, CAPM, WACC, bonos, ratios y capital circulante.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: ledger-style study desk. Narrow column, tabs on top, formulas in mono on ruled panels. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --fg:#142033; --muted:#5a6b80; --line:#d9e0ea;
+  --accent:#0b6e6e; --accent-fg:#ffffff; --accent-soft:#dff1f0;
+  --good:#18794e; --bad:#b42318; --warn:#9a6700; --code:#eef2f7;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1622; --surface:#152233; --fg:#e6edf6; --muted:#9db0c6; --line:#27384d;
+  --accent:#4cc9c0; --accent-fg:#06201f; --accent-soft:#12343a;
+  --good:#5ad19a; --bad:#ff8a7a; --warn:#f0c15a; --code:#0f1b2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1622; --surface:#152233; --fg:#e6edf6; --muted:#9db0c6; --line:#27384d;
+  --accent:#4cc9c0; --accent-fg:#06201f; --accent-soft:#12343a;
+  --good:#5ad19a; --bad:#ff8a7a; --warn:#f0c15a; --code:#0f1b2a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{padding-top:24px}
+h1{font-family:var(--f-head);font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:8px 14px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid transparent}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding-top:20px}
+h2{font-family:var(--f-head);font-size:1.35rem;margin:0 0 12px}
+h3{font-family:var(--f-head);font-size:1.05rem;margin:0 0 6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;min-width:0}
+.formula{font-family:var(--f-mono);font-size:.88rem;background:var(--code);border-radius:6px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:pre}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:10px;font-size:.92rem}
+.note b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.note div{white-space:pre-line}
+details.panel summary{cursor:pointer;font-family:var(--f-head);font-weight:700;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel[open] summary{margin-bottom:10px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;font-weight:600}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.card{min-height:180px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:1.08rem;user-select:none}
+.card .q{font-family:var(--f-head);font-weight:700}
+.card .a{color:var(--accent);font-weight:600;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font-weight:500}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Business Finance repaso</h1>
+  <p class="sub">Examen el lunes 14 de diciembre. Contenido general de Business Finance; si tu profesor dio otro temario, mándamelo y lo ajusto.</p>
+</header>
+<nav id="nav" aria-label="Secciones">
+  <a href="#plan">Plan</a><a href="#formulas">Fórmulas</a><a href="#temas">Temas</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a>
+</nav>
+<main id="main"></main>
+</div>
+
+<script>
+const TOPICS=[
+{id:"tvm",t:"Valor del dinero en el tiempo",de:"Zeitwert des Geldes",
+ body:["Un franco hoy vale más que uno mañana porque se puede invertir. Todo se traslada a un mismo momento con una tasa r.",
+ "Interés compuesto: el interés genera interés. La tasa efectiva anual (EAR) compara tasas con distinta frecuencia de capitalización."],
+ f:["FV = PV · (1+r)^n","PV = FV / (1+r)^n","PV anualidad = C · [1 − (1+r)^−n] / r","PV perpetuidad = C / r","PV perpetuidad creciente = C1 / (r − g)","EAR = (1 + r/m)^m − 1","Regla del 72: años para duplicar ≈ 72 / r(%)"],
+ note:"PV = FV / (1+r)^n\nAnualidad: C · [1 − (1+r)^−n] / r\nPerpetuidad: C / r   |   Creciente: C1 / (r−g)\nEAR = (1 + r/m)^m − 1"},
+{id:"capbud",t:"Evaluación de inversiones",de:"Investitionsrechnung",
+ body:["VAN (NPV): suma de flujos descontados menos la inversión inicial. Mide cuánto valor crea el proyecto.","TIR (IRR): la tasa que hace VAN = 0. Se acepta si TIR > coste de capital.","Payback: años para recuperar la inversión. Es simple, pero ignora el valor del tiempo y lo que ocurre después.","Índice de rentabilidad: PV de los flujos / inversión. Mayor que 1 = acepta."],
+ f:["NPV = Σ CF_t / (1+r)^t − I0","IRR: NPV = 0","Payback = inversión / flujo anual (flujos constantes)","PI = PV de flujos / I0"],
+ note:"NPV > 0 → aceptar\nIRR > r → aceptar\nProyectos excluyentes: manda el NPV\nPayback ignora el valor del tiempo"},
+{id:"risk",t:"Riesgo y rentabilidad",de:"Risiko und Rendite",
+ body:["Más riesgo exige más rentabilidad esperada. La diversificación elimina el riesgo específico (no sistemático), pero no el riesgo de mercado (sistemático).","Beta mide cuánto se mueve una acción respecto al mercado: β>1 es más volátil, β<1 más defensiva."],
+ f:["E(R) = Σ p_i · R_i","CAPM: E(R_i) = r_f + β · (E(R_m) − r_f)","Prima de riesgo de mercado = E(R_m) − r_f","Sharpe = (R − r_f) / σ"],
+ note:"CAPM: rf + β·(Rm − rf)\nDiversificar elimina riesgo específico\nRiesgo de mercado no se diversifica\nβ > 1 más riesgo que el mercado"},
+{id:"wacc",t:"Coste de capital",de:"Kapitalkosten",
+ body:["Es la rentabilidad mínima que exigen quienes financian la empresa. Los intereses de la deuda ahorran impuestos (escudo fiscal), por eso se usa el coste de la deuda después de impuestos.","El WACC pondera deuda y capital propio por su peso en el valor total."],
+ f:["Coste deuda tras impuestos = r_d · (1 − T)","Coste capital propio (DDM) = D1 / P0 + g","WACC = E/V · r_e + D/V · r_d · (1 − T)","Escudo fiscal = T · intereses"],
+ note:"WACC = E/V·re + D/V·rd·(1−T)\nre por CAPM: rf + β·prima\nEscudo fiscal = T · intereses\nSe descuenta el proyecto al WACC"},
+{id:"bonds",t:"Bonos y acciones",de:"Anleihen und Aktien",
+ body:["El precio de un bono es el valor presente de sus cupones más el nominal, descontados al rendimiento exigido (YTM). Si sube el rendimiento, baja el precio.","Cupón = tasa de cupón × nominal. Si YTM > cupón, el bono cotiza con descuento; si YTM < cupón, con prima.","Acción: valor presente de dividendos futuros (modelo de Gordon)."],
+ f:["P_bono = C · [1 − (1+y)^−n]/y + N / (1+y)^n","P0 (acción) = D1 / (r_e − g)","P/E = precio / beneficio por acción","Rentabilidad por dividendo = D1 / P0"],
+ note:"Rendimiento ↑ → precio bono ↓\nYTM > cupón → descuento\nYTM < cupón → prima\nGordon: P0 = D1 / (re − g)"},
+{id:"ratios",t:"Ratios financieros",de:"Kennzahlen",
+ body:["Liquidez: ¿puede pagar a corto plazo? Rentabilidad: ¿cuánto gana? Endeudamiento: ¿cuánto depende de deuda? Eficiencia: ¿cuán rápido rota activos?","DuPont descompone ROE en margen, rotación de activos y apalancamiento."],
+ f:["Current ratio = activo corriente / pasivo corriente","Quick ratio = (activo corriente − existencias) / pasivo corriente","Margen neto = beneficio neto / ventas","ROA = beneficio neto / activos totales","ROE = beneficio neto / capital propio","DuPont: ROE = margen × rotación activos × (activos / capital)","Debt ratio = deuda total / activos totales","Cobertura de intereses = EBIT / intereses","Rotación existencias = coste de ventas / existencias"],
+ note:"Liquidez: CA/CL y (CA−Exist.)/CL\nROE = NI / capital propio\nDuPont = margen × rotación × apalancamiento\nCobertura = EBIT / intereses"},
+{id:"wc",t:"Capital circulante",de:"Working Capital",
+ body:["El ciclo de conversión de efectivo (CCC) mide cuántos días está el dinero atado entre pagar al proveedor y cobrar al cliente. Menos días es mejor."],
+ f:["DIO = existencias / coste de ventas × 365","DSO = clientes / ventas × 365","DPO = proveedores / coste de ventas × 365","CCC = DIO + DSO − DPO","Capital circulante neto = activo corriente − pasivo corriente"],
+ note:"CCC = DIO + DSO − DPO\nDSO = clientes / ventas · 365\nDPO alto financia a la empresa"},
+{id:"struct",t:"Estructura de capital y apalancamiento",de:"Kapitalstruktur",
+ body:["Modigliani-Miller sin impuestos: la estructura de capital no cambia el valor. Con impuestos, la deuda aporta un escudo fiscal que sube el valor.","En la práctica (teoría del trade-off): más deuda trae ahorro fiscal pero también costes de quiebra. Existe un nivel óptimo.","Apalancamiento operativo: costes fijos amplifican el efecto de las ventas sobre el beneficio. Apalancamiento financiero: la deuda amplifica ROE, y también el riesgo."],
+ f:["Debt/Equity = deuda / capital propio","Equity multiplier = activos / capital propio","DOL = % cambio EBIT / % cambio ventas"],
+ note:"MM sin impuestos: irrelevante\nMM con impuestos: más deuda = más valor\nTrade-off: ahorro fiscal vs costes de quiebra"},
+{id:"be",t:"Punto de equilibrio",de:"Break-even",
+ body:["Es el volumen de ventas donde el beneficio es cero. El margen de contribución es lo que cada unidad aporta para cubrir costes fijos."],
+ f:["Margen de contribución = P − CV","Q equilibrio = costes fijos / (P − CV)","Ventas equilibrio = CF / ratio de margen de contribución","Margen de seguridad = (ventas − ventas equilibrio) / ventas"],
+ note:"Q* = CF / (P − CV)\nMargen de contribución = P − CV\nMargen de seguridad = (V − V*) / V"},
+{id:"fin",t:"Fuentes de financiación e inflación",de:"Finanzierung",
+ body:["Capital propio: sin obligación de devolver, pero el accionista exige más y diluye propiedad. Deuda: más barata (escudo fiscal), pero obliga a pagar intereses. Autofinanciación: beneficios retenidos. Leasing: uso sin comprar.","Fisher: la tasa nominal incluye inflación. La rentabilidad real es lo que realmente gana tu poder de compra."],
+ f:["(1 + nominal) = (1 + real) · (1 + inflación)","Real ≈ nominal − inflación"],
+ note:"Deuda: barata pero obligatoria\nCapital propio: caro, sin devolución fija\nFisher: (1+nom) = (1+real)(1+infl)"}
+];
+
+const CARDS=[
+["¿Qué es el VAN?","Suma de flujos descontados menos la inversión inicial. VAN > 0 crea valor."],
+["¿Cuándo se acepta un proyecto por TIR?","Cuando la TIR es mayor que el coste de capital."],
+["¿Qué problema tiene el payback?","Ignora el valor del tiempo y los flujos posteriores al periodo de recuperación."],
+["Fórmula del valor presente","PV = FV / (1+r)^n"],
+["Valor de una perpetuidad","PV = C / r"],
+["Perpetuidad creciente","PV = C1 / (r − g)"],
+["Fórmula CAPM","E(R) = rf + β · (Rm − rf)"],
+["¿Qué riesgo elimina la diversificación?","El riesgo específico (no sistemático). El de mercado queda."],
+["Fórmula del WACC","E/V · re + D/V · rd · (1 − T)"],
+["¿Por qué se usa rd · (1 − T)?","Porque los intereses reducen impuestos (escudo fiscal)."],
+["Si sube el rendimiento exigido, ¿qué pasa con el precio del bono?","Baja. Relación inversa."],
+["Bono con YTM mayor que el cupón","Cotiza con descuento (bajo el nominal)."],
+["Modelo de Gordon","P0 = D1 / (re − g)"],
+["Current ratio","Activo corriente / pasivo corriente"],
+["Quick ratio","(Activo corriente − existencias) / pasivo corriente"],
+["DuPont","ROE = margen neto × rotación de activos × multiplicador de capital"],
+["Cobertura de intereses","EBIT / intereses"],
+["Ciclo de conversión de efectivo","CCC = DIO + DSO − DPO"],
+["Punto de equilibrio en unidades","Costes fijos / (precio − coste variable)"],
+["Margen de contribución","Precio − coste variable unitario"],
+["Modigliani-Miller sin impuestos","La estructura de capital no afecta al valor de la empresa."],
+["Modigliani-Miller con impuestos","La deuda aumenta el valor por el escudo fiscal."],
+["Relación de Fisher","(1+nominal) = (1+real)(1+inflación)"],
+["EAR con capitalización mensual","(1 + r/12)^12 − 1"],
+["Proyectos excluyentes con NPV y TIR en conflicto","Elige el NPV: mide valor en francos y asume reinversión al coste de capital."]
+];
+
+const QUIZ=[
+{q:"¿Valor presente de CHF 1.000 dentro de 3 años al 5 %?",o:["CHF 863,84","CHF 1.157,63","CHF 850,00","CHF 952,38"],a:0,e:"1.000 / 1,05³ = 863,84."},
+{q:"¿Valor futuro de CHF 2.000 al 4 % durante 5 años?",o:["CHF 2.400,00","CHF 2.433,31","CHF 2.216,65","CHF 2.600,00"],a:1,e:"2.000 · 1,04⁵ = 2.433,31."},
+{q:"Una renta perpetua de CHF 500 al año con r = 8 %. ¿Cuánto vale?",o:["CHF 4.000","CHF 5.400","CHF 6.250","CHF 40.000"],a:2,e:"PV = C / r = 500 / 0,08 = 6.250."},
+{q:"Inversión de 10.000; flujos de 4.000 durante 3 años; r = 10 %. ¿VAN aproximado?",o:["+ 2.000","− 53","+ 53","− 2.000"],a:1,e:"Factor anualidad = 2,4869; PV = 9.947; VAN = 9.947 − 10.000 = −53. Rechazar."},
+{q:"Inversión 12.000, flujos constantes de 4.000 al año. ¿Payback?",o:["2 años","3 años","4 años","12 años"],a:1,e:"12.000 / 4.000 = 3 años."},
+{q:"rf = 2 %, prima de mercado 6 %, β = 1,5. ¿Rentabilidad exigida CAPM?",o:["9 %","11 %","8 %","13 %"],a:1,e:"2 + 1,5 · 6 = 11 %."},
+{q:"E 60 %, D 40 %, re 10 %, rd 5 %, T 20 %. ¿WACC?",o:["7,6 %","8,0 %","7,0 %","8,5 %"],a:0,e:"0,6·10 + 0,4·5·0,8 = 6 + 1,6 = 7,6 %."},
+{q:"CA 300, existencias 100, CL 200. ¿Quick ratio?",o:["1,5","0,5","1,0","2,0"],a:2,e:"(300 − 100) / 200 = 1,0."},
+{q:"Beneficio neto 50, capital propio 400. ¿ROE?",o:["8 %","12,5 %","20 %","15 %"],a:1,e:"50 / 400 = 12,5 %."},
+{q:"DIO 40, DSO 30, DPO 25. ¿Ciclo de conversión de efectivo?",o:["95 días","45 días","35 días","15 días"],a:1,e:"40 + 30 − 25 = 45 días."},
+{q:"CF 20.000, precio 50, CV 30. ¿Punto de equilibrio?",o:["400 uds","667 uds","1.000 uds","2.000 uds"],a:2,e:"20.000 / (50 − 30) = 1.000 unidades."},
+{q:"Sube el rendimiento exigido del mercado. El precio del bono...",o:["Sube","Baja","No cambia","Depende del cupón solo"],a:1,e:"Precio y rendimiento se mueven en sentido contrario."},
+{q:"D1 = 2, re = 10 %, g = 4 %. ¿Precio según Gordon?",o:["CHF 20,00","CHF 33,33","CHF 50,00","CHF 14,29"],a:1,e:"2 / (0,10 − 0,04) = 33,33."},
+{q:"EAR de una tasa del 12 % capitalizada mensualmente",o:["12,00 %","12,68 %","13,20 %","11,50 %"],a:1,e:"(1,01)¹² − 1 = 12,68 %."},
+{q:"Dos proyectos excluyentes: NPV y TIR dan distinta respuesta. ¿Cuál se usa?",o:["La TIR","El payback","El NPV","El que sea más corto"],a:2,e:"El NPV mide valor absoluto creado y asume reinversión al coste de capital."},
+{q:"¿Qué riesgo elimina la diversificación?",o:["Riesgo de mercado","Riesgo sistemático","Riesgo específico","Ninguno"],a:2,e:"El riesgo específico (no sistemático). El de mercado no se diversifica."},
+{q:"Intereses de 10.000 y T = 20 %. ¿Escudo fiscal?",o:["10.000","8.000","2.000","20.000"],a:2,e:"T · intereses = 0,2 · 10.000 = 2.000."},
+{q:"Deuda total 600, activos totales 1.000. ¿Debt ratio?",o:["40 %","60 %","150 %","167 %"],a:1,e:"600 / 1.000 = 60 %."},
+{q:"Nominal 5 %, inflación 2 %. ¿Tasa real exacta (Fisher)?",o:["3,00 %","2,94 %","7,10 %","2,50 %"],a:1,e:"1,05 / 1,02 − 1 = 2,94 %."},
+{q:"Clientes 60.000, ventas 730.000. ¿DSO?",o:["15 días","30 días","60 días","12 días"],a:1,e:"60.000 / 730.000 · 365 = 30 días."}
+];
+
+const $=s=>document.querySelector(s), main=$("#main");
+const store={get(k,d){try{const v=localStorage.getItem("bf:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("bf:"+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function viewPlan(){
+  const done=store.get("done",{});
+  main.innerHTML=`<section><h2>Plan hasta el lunes</h2>
+  <div class="panel"><h3>Sábado 12 de diciembre</h3><ul>
+   <li>Lee los temas 1 a 5 (valor del dinero, inversiones, riesgo, coste de capital, bonos y acciones).</li>
+   <li>Copia a mano la caja "Para la libreta" de cada tema.</li>
+   <li>Haz el test una vez y anota qué fallas.</li></ul></div>
+  <div class="panel"><h3>Domingo 13 de diciembre</h3><ul>
+   <li>Lee los temas 6 a 10 (ratios, capital circulante, estructura, equilibrio, financiación).</li>
+   <li>Repasa las tarjetas en voz alta, sin mirar la respuesta.</li>
+   <li>Repite el test y repasa solo los fallos. Duerme pronto.</li></ul></div>
+  <div class="panel"><h3>Lunes 14, antes del examen</h3><ul>
+   <li>Lee solo la hoja de fórmulas y tu libreta.</li>
+   <li>Una pasada de tarjetas. No abras temas nuevos.</li></ul></div>
+  <h2>Progreso por tema</h2><div class="panel">${TOPICS.map(t=>`<label class="check" style="font-size:.95rem;color:var(--fg);padding:4px 0">
+   <input type="checkbox" data-t="${t.id}" ${done[t.id]?"checked":""}> ${esc(t.t)}</label>`).join("")}
+   <div class="bar" style="margin-top:12px"><i id="pb"></i></div><p class="muted num" id="pt" style="margin:6px 0 0;font-size:.85rem"></p></div></section>`;
+  const upd=()=>{const d=store.get("done",{});const n=TOPICS.filter(t=>d[t.id]).length;$("#pb").style.width=(n/TOPICS.length*100)+"%";$("#pt").textContent=n+" de "+TOPICS.length+" temas repasados";};
+  main.querySelectorAll("input[data-t]").forEach(i=>i.addEventListener("change",()=>{const d=store.get("done",{});d[i.dataset.t]=i.checked;store.set("done",d);upd();}));
+  upd();
+}
+
+function viewFormulas(){
+  main.innerHTML=`<section><h2>Hoja de fórmulas</h2><p class="muted">Todas las fórmulas del paquete, juntas. Es la hoja para repasar el lunes por la mañana.</p>
+  ${TOPICS.map(t=>`<div class="panel"><h3>${esc(t.t)} <span class="muted" style="font-weight:400">· ${esc(t.de)}</span></h3>${t.f.map(x=>`<div class="formula">${esc(x)}</div>`).join("")}</div>`).join("")}</section>`;
+}
+
+function viewTopics(){
+  main.innerHTML=`<section><h2>Temas</h2><p class="muted">Abre cada tema, léelo y copia a mano la caja "Para la libreta". Escribir a mano es la mejor forma de memorizar.</p>
+  ${TOPICS.map((t,i)=>`<details class="panel"><summary><span>${i+1}. ${esc(t.t)}</span><span class="tag">${esc(t.de)}</span></summary>
+   ${t.body.map(p=>`<p>${esc(p)}</p>`).join("")}
+   ${t.f.map(x=>`<div class="formula">${esc(x)}</div>`).join("")}
+   <div class="note"><b>Para la libreta</b><div>${esc(t.note)}</div></div></details>`).join("")}</section>`;
+}
+
+function viewCards(){
+  let order=CARDS.map((_,i)=>i), idx=0, shown=false;
+  const known=store.get("known",{});
+  const render=()=>{
+    const c=CARDS[order[idx]];
+    main.innerHTML=`<section><h2>Tarjetas</h2>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="muted num">${idx+1} / ${order.length}</span><span class="muted num">Sabidas: ${Object.values(known).filter(Boolean).length} / ${CARDS.length}</span></div>
+    <div class="panel card" id="card" tabindex="0" role="button" aria-label="Girar tarjeta">${shown?`<div class="a">${esc(c[1])}</div>`:`<div class="q">${esc(c[0])}</div>`}</div>
+    <p class="muted" style="text-align:center;font-size:.85rem">Toca la tarjeta para ver la respuesta</p>
+    <div class="row" style="justify-content:center">
+      <button id="prev">Anterior</button><button id="no">No la sé</button><button id="yes" class="primary">La sé</button><button id="next">Siguiente</button>
+    </div><div class="row" style="justify-content:center;margin-top:10px"><button id="shuf">Mezclar</button><button id="reset">Borrar progreso</button></div></section>`;
+    const flip=()=>{shown=!shown;render()};
+    $("#card").onclick=flip; $("#card").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+    const go=d=>{idx=(idx+d+order.length)%order.length;shown=false;render()};
+    $("#prev").onclick=()=>go(-1); $("#next").onclick=()=>go(1);
+    $("#yes").onclick=()=>{known[order[idx]]=true;store.set("known",known);go(1)};
+    $("#no").onclick=()=>{known[order[idx]]=false;store.set("known",known);go(1)};
+    $("#shuf").onclick=()=>{order.sort(()=>Math.random()-.5);idx=0;shown=false;render()};
+    $("#reset").onclick=()=>{Object.keys(known).forEach(k=>delete known[k]);store.set("known",{});render()};
+  };
+  render();
+}
+
+function viewQuiz(){
+  let order=QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5), i=0, score=0, wrong=[];
+  const render=()=>{
+    if(i>=order.length){
+      const best=Math.max(store.get("best",0),score);store.set("best",best);
+      main.innerHTML=`<section><h2>Resultado</h2><div class="panel"><h3 class="num">${score} de ${QUIZ.length} correctas (${Math.round(score/QUIZ.length*100)} %)</h3>
+      <p class="muted num">Tu mejor resultado: ${best} de ${QUIZ.length}</p>
+      ${wrong.length?`<p>Repasa estas:</p><ul>${wrong.map(k=>`<li>${esc(QUIZ[k].q)}<br><span class="muted">${esc(QUIZ[k].e)}</span></li>`).join("")}</ul>`:"<p>Sin fallos. Buen trabajo.</p>"}
+      <button class="primary" id="again">Repetir test</button></div></section>`;
+      $("#again").onclick=viewQuiz;return;
+    }
+    const k=order[i],Q=QUIZ[k];let answered=false;
+    main.innerHTML=`<section><h2>Test</h2><div class="bar"><i style="width:${i/order.length*100}%"></i></div>
+    <p class="muted num">Pregunta ${i+1} de ${order.length}</p>
+    <div class="panel"><h3>${esc(Q.q)}</h3>${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}
+    <div id="fb"></div></div></section>`;
+    main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;const j=+b.dataset.j;
+      main.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.j===Q.a)x.classList.add("right")});
+      if(j===Q.a)score++;else{b.classList.add("wrong");wrong.push(k)}
+      $("#fb").innerHTML=`<div class="note"><b>${j===Q.a?"Correcto":"Incorrecto"}</b><div>${esc(Q.e)}</div></div><div style="margin-top:12px"><button class="primary" id="nx">${i+1<order.length?"Siguiente":"Ver resultado"}</button></div>`;
+      $("#nx").onclick=()=>{i++;render()};
+    });
+  };
+  render();
+}
+
+const views={plan:viewPlan,formulas:viewFormulas,temas:viewTopics,tarjetas:viewCards,test:viewQuiz};
+function route(){
+  const h=(location.hash||"#plan").slice(1);const v=views[h]?h:"plan";
+  document.querySelectorAll("#nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  views[v]();window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
